@@ -3,6 +3,7 @@ package org.skypro.skyshop.service;
 import org.skypro.skyshop.model.basket.ProductBasket;
 import org.skypro.skyshop.model.dto.BasketItem;
 import org.skypro.skyshop.model.dto.UserBasket;
+import org.skypro.skyshop.model.exception.NoSuchProductException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +25,7 @@ public class BasketService {
 
     public void addProductToBasket(UUID id) {
         productBasket.addProduct(
-                storageService.getProductById(id).orElseThrow(IllegalArgumentException::new).getId());
+                storageService.getProductById(id).orElseThrow(NoSuchProductException::new).getId());
     }
 
     public UserBasket getUserBasket() {
